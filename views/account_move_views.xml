@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_move_form_ncf" model="ir.ui.view">
+            <field name="name">account.move.form.ncf</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <div invisible="move_type not in ['out_invoice', 'out_refund']" class="d-flex align-items-center">
+                        <label for="use_ncf" string="Usar NCF" class="me-2"/>
+                        <field name="use_ncf" widget="boolean_toggle" class="me-3"/>
+                        <field name="ncf_number" 
+                               placeholder="Se genera automáticamente" 
+                               readonly="state != 'draft'"
+                               invisible="not use_ncf"
+                               class="fw-bold"/>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="view_invoice_tree_ncf" model="ir.ui.view">
+            <field name="name">account.invoice.tree.ncf</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="ncf_number" optional="show" string="NCF"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="view_account_invoice_filter_ncf" model="ir.ui.view">
+            <field name="name">account.invoice.search.ncf</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <field name="ncf_number" string="NCF" filter_domain="[('ncf_number', 'ilike', self)]"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

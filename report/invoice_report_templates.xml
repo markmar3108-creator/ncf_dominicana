@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_with_ncf" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[@name='company_address']" position="after">
+            <t t-if="o and hasattr(o, 'ncf_number') and o.ncf_number">
+                <div class="row">
+                    <div class="col-12">
+                        <h4 style="color: #000; font-weight: bold; border: 2px solid #000; padding: 10px; text-align: center; margin: 20px 0;">
+                            NCF: <t t-esc="o.ncf_number"/>
+                        </h4>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>
